@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 const navLinks = [
   { href: '/analyze', label: 'Check' },
   { href: '/xray', label: 'Article X-Ray' },
+  { href: '/voice', label: 'Voice Note' },
   { href: '/history', label: 'History' },
   { href: '/evaluation', label: 'Evaluation' },
   { href: '/how-it-works', label: 'How it works' },
