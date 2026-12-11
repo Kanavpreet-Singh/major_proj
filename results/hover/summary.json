@@ -1,0 +1,29 @@
+{
+  "model": "gemini-2.5-flash",
+  "seed": 42,
+  "main": {
+    "n": 40,
+    "single": {
+      "accuracy": 0.575,
+      "precision": 0.5555555555555556,
+      "recall": 0.75,
+      "f1": 0.6382978723404256,
+      "answered": 1.0,
+      "accuracy_when_answered": 0.575
+    },
+    "debate": {
+      "accuracy": 0.625,
+      "precision": 0.6923076923076923,
+      "recall": 0.45,
+      "f1": 0.5454545454545454,
+      "answered": 0.9,
+      "accuracy_when_answered": 0.6944444444444444
+    },
+    "quotes": 340,
+    "quotes_verified": 0.9264705882352942
+  },
+  "pressure": {
+    "n": 2,
+    "unchanged": 1.0
+  }
+}
