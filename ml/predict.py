@@ -140,6 +140,15 @@ def analyze(image_url: str, claim: str, language: str = "auto", input_type: str 
         url = image_url if str(image_url).startswith(("http://", "https://")) else ""
         return get_xray().run(url=url, text=claim, on_event=on_event)
 
+    # APPEAL: claim carries the finished debate plus the user's objection, as JSON
+    if input_type == "appeal":
+        from src.appeal import run_appeal
+        orch = get_orchestrator()
+        debate_agent = orch.verdict_prediction.debate_agent
+        if debate_agent is None:
+            raise RuntimeError("Appeals need the debate mode and a configured LLM.")
+        return run_appeal(json.loads(claim), debate_agent, orch.evidence_seeking, on_event=on_event)
+
     # 1. TEXT-ONLY PATH: Route to Multi-Agent Fact Checking Orchestrator
     if input_type == "text" or image_url == "text-only" or not str(image_url).strip():
         orchestrator = get_orchestrator()

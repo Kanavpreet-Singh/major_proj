@@ -90,6 +90,13 @@ export async function listAnalyses(opts: {
   }
 }
 
+export async function updateDebate(record: AnalysisRecord): Promise<void> {
+  if (getFromMemory(record.id)) saveInMemory(record);
+  if (usePostgres) {
+    await db.update(analyses).set({ debate: record.debate ?? null }).where(eq(analyses.id, record.id));
+  }
+}
+
 export async function deleteAnalysis(id: string): Promise<void> {
   deleteFromMemory(id);
   if (usePostgres) {

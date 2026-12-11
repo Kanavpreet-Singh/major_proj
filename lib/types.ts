@@ -57,6 +57,19 @@ export interface SubclaimDebate {
   arguments: DebateArgument[];
   evidence: DebateEvidence[];
   grounding: { defender: number | null; prosecutor: number | null };
+  appeal?: Appeal;
+}
+
+/** One challenge to a ruling; the original ruling is kept alongside it. */
+export interface Appeal {
+  objection: string;
+  sourceUrl: string;
+  evidence: DebateEvidence[];
+  arguments: DebateArgument[];
+  judge: SubclaimDebate['judge'];
+  verdict: SubclaimDebate['verdict'];
+  abstained: boolean;
+  probs: LabelProbs;
 }
 
 export interface AnalysisResult {

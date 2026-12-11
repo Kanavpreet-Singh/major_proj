@@ -105,7 +105,7 @@ export default function AnalysisPage() {
 
       {analysis.explanation && <p className="max-w-[68ch] text-lg leading-relaxed text-foreground/85">{analysis.explanation}</p>}
 
-      {analysis.debate && analysis.debate.length > 0 && <DebatePanel debate={analysis.debate} labelProbs={analysis.labelProbs} />}
+      {analysis.debate && analysis.debate.length > 0 && <DebatePanel debate={analysis.debate} labelProbs={analysis.labelProbs} analysisId={analysis.id} />}
 
       {analysis.evidence?.length > 0 && (
         <section className="space-y-4">

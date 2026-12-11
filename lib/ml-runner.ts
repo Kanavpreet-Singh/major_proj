@@ -9,7 +9,7 @@ export interface PipelineInput {
   imageUrl: string;
   claim: string;
   language: string;
-  type: 'text' | 'pdf' | 'image-text' | 'xray';
+  type: 'text' | 'pdf' | 'image-text' | 'xray' | 'appeal';
 }
 
 // A debate can take several minutes; this is only a safety net against a hung process.

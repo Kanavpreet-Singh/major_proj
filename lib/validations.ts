@@ -42,6 +42,25 @@ export const mlResponseSchema = z.object({
 
 export type MLResponse = z.infer<typeof mlResponseSchema>;
 
+// ── Appeal the Verdict ─────────────────────────────────────────
+
+export const appealInputSchema = z.object({
+  subclaimIndex: z.number().int().min(0),
+  objection: z.string().trim().min(10, 'Explain your objection in at least 10 characters.').max(500),
+  sourceUrl: z.union([z.literal(''), z.string().url().max(500)]).default(''),
+});
+
+export const appealResultSchema = z.object({
+  objection: z.string(),
+  sourceUrl: z.string(),
+  evidence: z.array(z.any()),
+  arguments: z.array(z.any()),
+  judge: z.any(),
+  verdict: z.enum(['supported', 'not_supported', 'insufficient']),
+  abstained: z.boolean(),
+  probs: z.object({ supported: z.number(), refuted: z.number(), insufficient: z.number() }),
+});
+
 // ── Article X-Ray ──────────────────────────────────────────────
 
 export const xrayInputSchema = z

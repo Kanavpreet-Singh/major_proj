@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { AppealPanel } from '@/components/appeal-panel';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
@@ -300,7 +301,16 @@ function SubclaimDebateView({ d, showClaim }: { d: SubclaimDebate; showClaim: bo
   );
 }
 
-export function DebatePanel({ debate, labelProbs }: { debate: SubclaimDebate[]; labelProbs?: LabelProbs }) {
+export function DebatePanel({
+  debate,
+  labelProbs,
+  analysisId,
+}: {
+  debate: SubclaimDebate[];
+  labelProbs?: LabelProbs;
+  /** Set on a saved check, where each ruling can be appealed */
+  analysisId?: string;
+}) {
   return (
     <TooltipProvider delayDuration={150}>
       <section className="space-y-8">
@@ -312,6 +322,11 @@ export function DebatePanel({ debate, labelProbs }: { debate: SubclaimDebate[]; 
           {debate.map((d, i) => (
             <div key={i} className="p-6 sm:p-8">
               <SubclaimDebateView d={d} showClaim={debate.length > 1} />
+              {analysisId && (
+                <div className="mt-6">
+                  <AppealPanel analysisId={analysisId} index={i} d={d} />
+                </div>
+              )}
             </div>
           ))}
         </div>
